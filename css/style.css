@@ -451,6 +451,13 @@ a:focus-visible, button:focus-visible {
   font-weight: 600;
 }
 .side-link:hover { text-decoration: underline; }
+/* Looping demo video in a side card */
+.side-card__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
 /* ---------- Writing ---------- */
 .writing-wrap { max-width: 1080px; margin: 0 auto; padding: 20px 40px 100px; }
@@ -618,6 +625,8 @@ a.footer-value:hover { color: var(--accent); }
     z-index: 10;
     transition: opacity 0.2s ease;
   }
+  /* Side projects: same rail, mirrored into the left gutter */
+  .rail--left { left: auto; right: calc(50% + 540px + 32px); }
 }
 .rail--hidden { opacity: 0; pointer-events: none; }
 .rail__label { margin-bottom: 12px; }
@@ -638,6 +647,8 @@ a.footer-value:hover { color: var(--accent); }
   border: 1px solid var(--subtle);
   margin-bottom: 16px;
 }
+video.rail__cover { display: block; height: auto; background: var(--canvas-flat); }
+.rail__link { margin-top: 10px; font-size: 13px; font-weight: 600; }
 .rail__thumb {
   width: 96px;
   aspect-ratio: 1.9;

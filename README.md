@@ -25,6 +25,7 @@ The repo is tagged so either design can be checked out at any time.
 | `v1.0-legacy` | Original 2023 design (Bootstrap 4 + jQuery) | `git checkout v1.0-legacy` |
 | `v2.0-refined` | Refined 2026 redesign (gradient project canvases) | `git checkout v2.0-refined` |
 | `v2.1-refined` | Refined v2.1 — flat image canvases, image-led side cards, Writing section | `git checkout v2.1-refined` |
+| `v2.2-refined` | v2.2 — Claude Session Dashboard with demo video, side-projects rail, favicon, SEO | `git checkout v2.2-refined` |
 
 Return to the live branch with `git checkout master`.
 

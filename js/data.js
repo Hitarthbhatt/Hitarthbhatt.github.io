@@ -104,20 +104,18 @@ window.HB = {
       ]
     },
     {
-      id: "jainfastfood",
-      name: "Jain Fast Food",
-      company: "Personal Project",
-      year: "2020 — 2021",
-      tagline: "First app I shipped — for my hometown.",
-      description: "End-to-end ordering app built solo and published to the App Store. Plus an admin companion app for tracking profits and managing menu data.",
-      stack: ["Swift", "SwiftUI", "Combine", "Firebase", "CoreLocation"],
-      link: { label: "App Store", url: "https://apps.apple.com/us/app/jain-fast-food/id1550106944" },
-      accent: "#F59E0B",
-      image: "images/JainFastFood.png",
-      kpis: [
-        { value: "Solo", label: "Built end-to-end" },
-        { value: "Published", label: "On the App Store" }
-      ]
+      id: "claude-session-dashboard",
+      name: "Claude Session Dashboard",
+      company: "Open source",
+      year: "2026",
+      tagline: "Every Claude Code session, from every project, on one terminal screen.",
+      description: "A terminal dashboard for Claude Code: search, preview, pin, rename and bulk-delete sessions across every project. Open it with claude --session, or type /session inside Claude Code and it opens instantly, even mid-reply. One-line install, MIT licensed.",
+      stack: ["Python", "curses", "Bash", "Claude Code plugin"],
+      link: { label: "Source", url: "https://github.com/Hitarthbhatt/claude-session-dashboard" },
+      accent: "#F26B4F",
+      video: "images/claude-session-dashboard.mp4",
+      poster: "images/claude-session-dashboard.jpg",
+      chip: "Claude Sessions"
     },
     {
       id: "sslinechart",

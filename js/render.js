@@ -49,11 +49,13 @@
   function renderIndex(chips) {
     var D = window.HB;
     var count = document.querySelector(".idx-count");
-    if (count) count.textContent = D.projects.length;
-    D.projects.forEach(function (p) {
+    // Projects with index: false skip the chip row, which only has room for one line.
+    var listed = D.projects.filter(function (p) { return p.index !== false; });
+    if (count) count.textContent = listed.length;
+    listed.forEach(function (p) {
       var a = el("a", { href: "#project-" + p.id, class: "chip" }, [
         dot(p.accent, 7),
-        el("span", null, [p.name])
+        el("span", null, [p.chip || p.name])
       ]);
       chips.appendChild(a);
     });
@@ -133,15 +135,48 @@
         ])
       ]);
       var children = [];
-      if (p.image) {
+      if (p.video) {
+        children.push(el("div", { class: "side-card__media" }, [sideVideo(p)]));
+      } else if (p.image) {
         children.push(el("div", { class: "side-card__media" }, [
           el("img", { src: p.image, alt: p.name + " preview", loading: "lazy" })
         ]));
       }
       children.push(body);
-      var cls = "side-card" + (p.image ? " side-card--with-image" : "");
+      var cls = "side-card" + (p.image || p.video ? " side-card--with-image" : "");
       root.appendChild(el("article", { class: cls, id: "project-" + p.id }, children));
     });
+  }
+
+  // Muted demo loop that only plays while on screen. With reduced motion it stays on
+  // the poster and shows controls, so nothing moves unless the visitor asks.
+  function sideVideo(p, extraClass) {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var video = el("video", {
+      poster: p.poster || "",
+      preload: "none",
+      muted: "",
+      playsinline: "",
+      loop: "",
+      "aria-label": p.name + " demo video",
+      class: extraClass || ""
+    }, [el("source", { src: p.video, type: "video/mp4" })]);
+    video.muted = true; // the property, not just the attribute, is what allows autoplay
+    if (reduce) {
+      video.controls = true;
+      return video;
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          var played = video.play();
+          if (played && played.catch) played.catch(function () {});
+        } else {
+          video.pause();
+        }
+      }, { threshold: 0.35 }).observe(video);
+    }
+    return video;
   }
 
   // Latest posts from js/posts.js (synced from Hashnode by a GitHub Action),
@@ -223,13 +258,73 @@
       "All posts ", el("span", null, ["↗"])
     ]));
 
-    // Fade out over the footer so the rail never covers it.
+    autoHideRail(root, ".writing-wrap");
+  }
+
+  // Fade a rail out while it would duplicate or cover the page:
+  //  - while its in-page twin section is at least 80% on screen (for a section taller
+  //    than the viewport, while it fills at least 80% of the viewport), and
+  //  - only when the footer actually reaches the rail, not merely when it scrolls into view.
+  // Measured on scroll and resize (one rAF per frame), so it follows window resizing too.
+  function autoHideRail(root, twinSelector) {
+    var twin = twinSelector && document.querySelector(twinSelector);
     var footer = document.querySelector(".footer");
-    if (footer && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        root.classList.toggle("rail--hidden", entries[0].isIntersecting);
-      }).observe(footer);
+    var queued = false;
+
+    function update() {
+      queued = false;
+      var vh = window.innerHeight;
+      var twinShown = false;
+      if (twin) {
+        var t = twin.getBoundingClientRect();
+        var seen = Math.max(0, Math.min(t.bottom, vh) - Math.max(t.top, 0));
+        var full = Math.min(t.height, vh);
+        twinShown = full > 0 && seen / full >= 0.8;
+      }
+      // getBoundingClientRect is layout-only, so it works while the rail is faded out.
+      var overFooter = footer ? footer.getBoundingClientRect().top < root.getBoundingClientRect().bottom + 24 : false;
+      root.classList.toggle("rail--hidden", twinShown || overFooter);
     }
+    function schedule() {
+      if (!queued) { queued = true; window.requestAnimationFrame(update); }
+    }
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    update();
+  }
+
+  // Left-gutter twin of the writing rail (wide desktops only; CSS hides it otherwise).
+  // A project with a video leads with the demo; the rest are compact rows with a thumbnail.
+  function renderSideRail(root) {
+    var D = window.HB;
+    var side = D.projects.slice(5);
+    if (!side.length) return;
+    var lead = side.filter(function (p) { return p.video; })[0];
+    var rest = side.filter(function (p) { return p !== lead; });
+
+    root.appendChild(el("div", { class: "section-label rail__label" }, ["Side projects"]));
+    if (lead) {
+      root.appendChild(el("div", { class: "rail__post rail__post--lead" }, [
+        sideVideo(lead, "rail__cover"),
+        el("a", { class: "rail__text", href: lead.link.url, target: "_blank", rel: "noopener" }, [
+          el("div", { class: "rail__meta" }, [lead.company + " · " + lead.year]),
+          el("div", { class: "rail__title" }, [lead.name]),
+          lead.tagline ? el("div", { class: "rail__excerpt" }, [lead.tagline]) : null,
+          el("div", { class: "rail__link", style: "color:" + lead.accent + ";" }, [lead.link.label + " →"])
+        ])
+      ]));
+    }
+    rest.forEach(function (p) {
+      root.appendChild(el("a", { class: "rail__post", href: p.link.url, target: "_blank", rel: "noopener" }, [
+        p.image ? el("img", { class: "rail__thumb", src: p.image, alt: "", loading: "lazy" }) : null,
+        el("div", { class: "rail__text" }, [
+          el("div", { class: "rail__meta" }, [p.company + " · " + p.year]),
+          el("div", { class: "rail__title" }, [p.name])
+        ])
+      ]));
+    });
+    autoHideRail(root, ".side-wrap");
   }
 
   function renderExperience(root) {
@@ -274,6 +369,8 @@
     if (writingRoot) renderWriting(writingRoot);
     var railRoot = document.querySelector("[data-render='rail']");
     if (railRoot) renderRail(railRoot);
+    var sideRailRoot = document.querySelector("[data-render='side-rail']");
+    if (sideRailRoot) renderSideRail(sideRailRoot);
     renderExperience(document.querySelector("[data-render='experience']"));
     renderFooter(document.querySelector("[data-render='footer']"));
   });
