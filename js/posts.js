@@ -7,7 +7,7 @@ window.HB_POSTS = [
     "date": "2026-10-24",
     "readTime": "6 min read",
     "tag": "iOS",
-    "cover": "https://cdn.hashnode.com/uploads/covers/69e3d940ee84f66e94ce4ee6/7696d1ec-794f-4bc9-979c-6fc213beefd3.png"
+    "cover": "images/covers/fef451650989a21b.webp"
   },
   {
     "title": "Tired of Slow Xcode Builds? Meet Bazel",
@@ -16,6 +16,6 @@ window.HB_POSTS = [
     "date": "2026-04-19",
     "readTime": "9 min read",
     "tag": "iOS",
-    "cover": "https://cdn.hashnode.com/uploads/covers/69e3d940ee84f66e94ce4ee6/eff519ee-9c0d-406c-b0ab-e12831fe5a27.png"
+    "cover": "images/covers/201c340d3efa8db8.webp"
   }
 ];

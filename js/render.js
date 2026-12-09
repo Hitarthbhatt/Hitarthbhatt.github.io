@@ -76,7 +76,7 @@
     ]);
   }
 
-  function featuredRow(p, reverse) {
+  function featuredRow(p, reverse, first) {
     var info = el("div", { class: "fr-info" }, [
       el("div", { class: "fr-meta" }, [dot(p.accent), el("span", null, [p.company + " · " + p.year])]),
       el("h3", { class: "fr-name", id: "project-" + p.id }, [p.name]),
@@ -101,7 +101,10 @@
     var canvas = el("div", { class: "fr-canvas-wrap" }, [
       p.image
         ? el("div", { class: "fr-canvas fr-canvas--flat" }, [
-            el("img", { src: p.image, alt: p.name + " app screenshots", class: "fr-img-flat", loading: "lazy" })
+            el("img", first
+              // The first project is near the top of the page: load it straight away.
+              ? { src: p.image, alt: p.name + " app screenshots", class: "fr-img-flat", fetchpriority: "high" }
+              : { src: p.image, alt: p.name + " app screenshots", class: "fr-img-flat", loading: "lazy" })
           ])
         : el("div", {
             class: "fr-canvas",
@@ -116,7 +119,7 @@
   function renderFeatured(root) {
     var D = window.HB;
     var featured = D.projects.slice(0, 5);
-    featured.forEach(function (p, i) { root.appendChild(featuredRow(p, i % 2 === 1)); });
+    featured.forEach(function (p, i) { root.appendChild(featuredRow(p, i % 2 === 1, i === 0)); });
   }
 
   function renderSide(root) {

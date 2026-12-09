@@ -30,7 +30,7 @@ window.HB = {
       stack: ["Swift", "SwiftUI", "UIKit", "MetricKit"],
       link: { label: "App Store", url: "https://apps.apple.com/us/app/tcgplayer/id1247645833" },
       accent: "#2563EB",
-      image: "images/TCGplayer.png",
+      image: "images/TCGplayer.webp",
       kpis: [
         { value: "1M", label: "Active users" },
         { value: "AU", label: "Australia launch onboarding" },
@@ -47,7 +47,7 @@ window.HB = {
       stack: ["Swift", "SwiftUI", "UIKit", "SPM", "Mergeable Binaries"],
       link: { label: "App Store", url: "https://apps.apple.com/in/app/meesho-online-shopping/id1457958492" },
       accent: "#F43F5E",
-      image: "images/Meesho.png",
+      image: "images/Meesho.webp",
       kpis: [
         { value: "−6.2 MB", label: "App size (CocoaPods → SPM)" },
         { value: "+10%", label: "1ODNR (First-order discount)" },
@@ -64,7 +64,7 @@ window.HB = {
       stack: ["Swift", "UIKit", "SwiftUI", "Bazel"],
       link: { label: "App Store", url: "https://apps.apple.com/us/app/walmart-shopping-savings/id338137227" },
       accent: "#0071DC",
-      image: "images/Walmart.png",
+      image: "images/Walmart.webp",
       kpis: [
         { value: "Bazel", label: "Faster iOS builds" },
         { value: "Apparel", label: "Item-page improvements" }
@@ -80,7 +80,7 @@ window.HB = {
       stack: ["Objective-C", "Swift", "UIKit", "Core Graphics"],
       link: { label: "App Store", url: "https://apps.apple.com/us/app/photoshop-express-photo-editor/id331975235" },
       accent: "#31A8FF",
-      image: "images/Adobe.png",
+      image: "images/Adobe.webp",
       kpis: [
         { value: "4.8★", label: "App Store rating" },
         { value: "700K", label: "Active users" },
@@ -97,7 +97,7 @@ window.HB = {
       stack: ["Swift", "SwiftUI", "Combine", "Firebase", "AVFoundation", "CoreLocation"],
       link: { label: "Live", url: "https://www.ai-health.com" },
       accent: "#7C3AED",
-      image: "images/AI-Health.webp",
+      image: "images/AI-Health-1100.webp",
       kpis: [
         { value: "80%", label: "watchOS migrated to SwiftUI" },
         { value: "iPhone · iPad · Watch", label: "Three surfaces" }
@@ -127,7 +127,7 @@ window.HB = {
       stack: ["Swift", "WatchKit"],
       link: { label: "Source", url: "https://github.com/SimformSolutionsPvtLtd/SSLineChart" },
       accent: "#10B981",
-      image: "images/SSLineChart.png",
+      image: "images/SSLineChart.webp",
       kpis: [
         { value: "watchOS", label: "Built for the wrist" },
         { value: "MIT", label: "Open source" }
